@@ -34,7 +34,7 @@ tenant, RabbitMQ para eventos, Redis para sessões, Keycloak para identidade. De
 
 ## Executar localmente (a partir de um checkout limpo)
 
-Pré-requisitos: Docker com Compose v2, GNU Make e (para desenvolvimento) Go 1.27.4.
+Pré-requisitos: Docker com Compose v2, GNU Make e (para desenvolvimento) Go 1.27.5.
 
 ```bash
 make up                       # cria .env a partir de .env.example, sobe tudo e executa o seed
