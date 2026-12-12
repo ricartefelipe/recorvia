@@ -864,8 +864,10 @@ OIDC; as versões anteriores a 4.1.6 têm vulnerabilidades publicadas com corre�
 `apk upgrade` na imagem final da interface web, que traz as correções já publicadas no branch
 estável do Alpine 3.24 sem trocar a versão fixada da imagem base. Exceções ficam em
 `.trivyignore.yaml`, cada uma com pacote e versão exatos, justificativa e data de expiração (hoje,
-apenas o Guava 33.6.0 embutido no Keycloak 26.8.2, CVE-2026-102554, corrigido no Guava 33.7.2 e
-ainda sem versão do Keycloak que o inclua; imagem usada só no ambiente local e nos testes E2E). No
+o Guava 33.6.0 embutido no Keycloak 26.8.2, CVE-2026-102554, corrigido no Guava 33.7.2 e
+ainda sem versão do Keycloak que o inclua, e o glibc 2.34-290.el9_9 da base RHEL 9.9 da mesma imagem,
+CVE-2026-136270, corrigido no 2.34-290.el9_9.2 e ainda sem imagem do Keycloak que o inclua; imagem usada
+só no ambiente local e nos testes E2E). No
 frontend, o ESLint 9.39.5 (fora do período de suporte) foi substituído pelo ESLint 10.15.0 com
 `@eslint/js` 10.0.1, `typescript-eslint` 8.73.0, `eslint-plugin-react-hooks` 7.1.1 e
 `globals` 17.14.0, em versões exatas (`save-exact`), todos com o ESLint 10 entre as versões
@@ -2688,9 +2690,9 @@ inspect` para quem administra o Docker do servidor. O realm só é importado na 
 domínio, o SMTP ou o segredo do cliente depois exige o console de administração (passos no guia). A atualização
 de versão para a API e o worker antes das migrations (indisponibilidade de alguns minutos), porque não há
 garantia de compatibilidade das migrations com a versão anterior. O rótulo `environment: local` do Prometheus
-continua o mesmo na produção. O Keycloak 26.8.2 traz o Guava com a CVE-2026-102554 (exceção do Trivy até
-2026-12-31), agora também numa imagem de produção. Provedor, Asaas em produção e SMTP transacional continuam
-decisões do dono.
+continua o mesmo na produção. O Keycloak 26.8.2 traz o Guava com a CVE-2026-102554 e o glibc com a
+CVE-2026-136270 (exceções do Trivy até 2026-12-31), agora também numa imagem de produção. Provedor, Asaas em
+produção e SMTP transacional continuam decisões do dono.
 
 ## ADR-087 Backup contínuo do PostgreSQL com WAL-G, cifrado no cliente, e recuperação para um ponto no tempo
 **Status:** aceita. Completa a ADR-055 (o backup lógico continua) e a ADR-064 (a recuperação de desastre ganha a
