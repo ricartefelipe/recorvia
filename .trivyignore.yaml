@@ -11,3 +11,15 @@ vulnerabilities:
       recorvia-keycloak é usada no ambiente local e nos testes E2E da CI; a
       recorvia-keycloak-producao (deploy/producao, ADR-086) tem a mesma base e a mesma exceção.
     expired_at: 2026-12-31
+  - id: CVE-2026-136270
+    purls:
+      - "pkg:rpm/redhat/glibc@2.34-290.el9_9?arch=x86_64&distro=redhat-9.9"
+      - "pkg:rpm/redhat/glibc-common@2.34-290.el9_9?arch=x86_64&distro=redhat-9.9"
+      - "pkg:rpm/redhat/glibc-langpack-en@2.34-290.el9_9?arch=x86_64&distro=redhat-9.9"
+    statement: >-
+      glibc 2.34-290.el9_9 da base RHEL 9.9 do Keycloak 26.8.2, a versão mais recente publicada (imagem
+      reconstruída em 2026-12-07); a correção (2.34-290.el9_9.2) depende de nova imagem do Keycloak, que não
+      tem gerenciador de pacotes (sem dnf, microdnf ou rpm) para atualizar o pacote no build e executa como
+      usuário sem privilégios (uid 1000). Vale para recorvia-keycloak (ambiente local e testes E2E da CI) e
+      recorvia-keycloak-producao (ADR-086), que têm a mesma base.
+    expired_at: 2026-12-31
