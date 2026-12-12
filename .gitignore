@@ -22,12 +22,6 @@ Thumbs.db
 .vscode/
 *.iml
 *.swp
-.claude/
-CLAUDE.md
-CLAUDE.local.md
-.cursor/
-.aider*
-.junie/
 
 # Frontend
 web/node_modules/
