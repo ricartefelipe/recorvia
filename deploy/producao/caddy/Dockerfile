@@ -6,17 +6,21 @@
 # O binário é compilado aqui (xcaddy, na imagem oficial de build) para
 # atualizar dependências com correção de segurança publicada antes de uma nova
 # versão do Caddy: o binário da imagem caddy:2.11.9-alpine traz o
-# golang.org/x/net v0.60.0 (CVE-2026-78661, HIGH, corrigida na v0.62.0), e o
-# job image-scan falha em HIGH/CRITICAL corrigível (ADR-057). Vão junto as
-# outras correções publicadas para o mesmo binário: golang.org/x/crypto v0.59.0
-# (GO-2026-5932) e o OpenTelemetry v1.47.0 (CVE-2026-128085, MEDIUM; o núcleo
-# inteiro na mesma versão, para manter o conjunto coerente). Ao subir a versão
-# do Caddy, confira se as substituições abaixo ainda são necessárias.
+# golang.org/x/net v0.60.0 (CVE-2026-78661, HIGH, corrigida na v0.62.0; e
+# GO-2026-7052, corrigida na v0.64.0) e o github.com/klauspost/compress v1.20.1
+# (CVE-2026-116591, HIGH, corrigida na v1.20.2), e o job image-scan falha em
+# HIGH/CRITICAL corrigível (ADR-057). Vão junto as outras correções publicadas
+# para o mesmo binário: golang.org/x/crypto v0.60.0 (GO-2026-5932; versão exigida
+# pelo golang.org/x/net v0.64.0) e o OpenTelemetry v1.47.0 (CVE-2026-128085,
+# MEDIUM; o núcleo inteiro na mesma versão, para manter o conjunto coerente). Ao
+# subir a versão do Caddy, confira se as substituições abaixo ainda são
+# necessárias.
 FROM caddy:2.11.9-builder-alpine AS build
 RUN xcaddy build v2.11.9 \
       --output /usr/bin/caddy \
-      --replace golang.org/x/net=golang.org/x/net@v0.62.0 \
-      --replace golang.org/x/crypto=golang.org/x/crypto@v0.59.0 \
+      --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
+      --replace golang.org/x/crypto=golang.org/x/crypto@v0.60.0 \
+      --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2 \
       --replace go.opentelemetry.io/otel=go.opentelemetry.io/otel@v1.47.0 \
       --replace go.opentelemetry.io/otel/metric=go.opentelemetry.io/otel/metric@v1.47.0 \
       --replace go.opentelemetry.io/otel/trace=go.opentelemetry.io/otel/trace@v1.47.0 \

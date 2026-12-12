@@ -20,7 +20,7 @@
 # Integridade: o pacote do código-fonte é baixado só por HTTPS (inclusive nos
 # redirecionamentos do GitHub) e conferido pela soma SHA-256 fixada aqui; as
 # dependências Go, pelo go.sum do próprio WAL-G (-mod=readonly).
-FROM golang:1.27.4-alpine3.24 AS walg
+FROM golang:1.27.5-alpine3.24 AS walg
 RUN apk add --no-cache build-base curl libsodium-dev libsodium-static
 ARG WALG_VERSION=3.0.10
 ARG WALG_SHA256=e7ad190500da1eb7cc7fdbe7e86543ce5b884992e99491042c5b2592caacf5fe
@@ -38,7 +38,7 @@ RUN go build -tags libsodium \
  && /out/wal-g --version | grep -q "v${WALG_VERSION}"
 
 # ---------- Agente de backup ----------
-FROM golang:1.27.4-alpine3.24 AS agent
+FROM golang:1.27.5-alpine3.24 AS agent
 WORKDIR /src
 ENV CGO_ENABLED=0 GOFLAGS=-trimpath
 COPY go.mod go.sum ./

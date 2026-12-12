@@ -261,7 +261,8 @@ plano da plataforma e portal do cliente. Servida por nginx sem root na mesma ori
   páginas, sem busca no servidor (ADR-083 e ADR-085).
 - **Imagens**: fixadas por tag exata e verificadas na CI (`make pin-check`), sem digest (ADR-082). A
   imagem `recorvia-postgres` fica fora do `image-scan` enquanto a base oficial tiver vulnerabilidades
-  corrigíveis (`gosu`, `libxml2`); o Guava do Keycloak tem exceção até 2026-12-31.
+  corrigíveis (`gosu`, `libxml2`); o Guava (CVE-2026-102554) e o glibc (CVE-2026-136270) do Keycloak
+  têm exceção até 2026-12-31.
 - **Segurança** (`docs/operacao/seguranca.md`): os webhooks do Asaas são autenticados só por token
   (recomenda-se consultar o Asaas antes de aplicar eventos financeiros); a API confia no `X-Real-IP`
   porque só o nginx a alcança; sem limite de requisições na borda do domínio do Keycloak; o link do
